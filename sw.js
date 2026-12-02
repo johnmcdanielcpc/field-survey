@@ -1,5 +1,5 @@
 /* Offline: keep the whole app on the device. Bump VERSION when files change. */
-const VERSION = 'field-survey-1.0.16';
+const VERSION = 'field-survey-1.0.17';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './form.js', './js/db.js', './js/core.js', './js/photos.js', './js/backup.js', './js/ui.js', './js/pdf.js', './js/excel.js', './js/sync.js', './js/app.js',
@@ -9,7 +9,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k.startsWith('field-survey-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
